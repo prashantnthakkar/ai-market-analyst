@@ -30,7 +30,7 @@ User Query → Router → Tool Selection → LLM + RAG → Response
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/ai-market-analyst.git
+git clone https://github.com/prashantnthakkar/ai-market-analyst.git
 cd ai-market-analyst
 ```
 
@@ -246,6 +246,25 @@ curl -X POST "http://localhost:8000/extract" \
 - **vs. text-embedding-3-large**: Similar performance at 5x lower cost
 - **vs. Sentence Transformers (local)**: OpenAI offers better convenience, no GPU required
 - **vs. Cohere embeddings**: Better integration with GPT models
+
+**Trade-offs Acknowledged:**
+
+**Why OpenAI for this assignment:**
+- Fictional, non-sensitive demo data
+- Negligible cost (~$0.001 total for entire project)
+- Superior quality (1536 dims, 62.3% MTEB benchmark)
+- Fast development (2-day deadline constraint)
+- Ecosystem consistency (already using GPT-3.5)
+
+**Production Considerations:**
+
+For real-world deployment, embedding choice depends on:
+- **Sensitive data?** → Use local Sentence Transformers (all-MiniLM-L6-v2)
+- **High volume?** → Consider costs, possibly migrate to local models
+- **Offline required?** → Must use local embeddings
+- **Public data + budget?** → OpenAI is excellent choice
+
+**Alternative Available:** The embedding logic is abstracted - swapping to `sentence-transformers` requires changing only 5 lines of code.
 
 ---
 
